@@ -79,7 +79,7 @@ async def cleanup(ctx, user_id: int, hours: int):
     await ctx.send(
     f"🧹 Deleted **{deleted}** message(s).\n\n"
     "🤝 No hard feelings—just keep the chat chill and avoid spamming. "
-    "Your keyboard deserves a little rest too. 😭❤️"
+    "Your keyboard deserves a little rest too. @everyone😭❤️"
 )
 
     if found_logs:
