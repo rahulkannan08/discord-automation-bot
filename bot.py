@@ -20,21 +20,25 @@ bot = commands.Bot(command_prefix="!", intents=intents)
 @bot.event
 async def on_ready():
     print(f"Logged in as {bot.user}")
+    print(f"Name: {bot.user.name}")
+    print(f"ID: {bot.user.id}")
+    print("Registered commands:")
+    for command in bot.commands:
+        print(f"- {command.name}")
 
 
-@bot.command(name="cleanup6h")
-async def cleanup6h(ctx, user_id: int):
+@bot.command(name="cleanup")
+async def cleanup(ctx, user_id: int, hours: int):
 
     if ctx.author.id != OWNER_USER_ID:
         return
 
-    start_time = datetime.now(timezone.utc) - timedelta(hours=6)
+    start_time = datetime.now(timezone.utc) - timedelta(hours=hours)
 
     deleted = 0
     found_logs = []
 
-    await ctx.send("Scanning messages...")
-
+    await ctx.send(f"🤖 Cooking the spammer's message history from the last **{hours} hour(s)**... let me cook 🍳")
     me = ctx.guild.me
 
     channels = list(ctx.guild.text_channels)
@@ -44,7 +48,11 @@ async def cleanup6h(ctx, user_id: int):
 
         perms = channel.permissions_for(me)
 
-        if not (perms.view_channel and perms.read_message_history):
+        if not (
+            perms.view_channel
+            and perms.read_message_history
+            and perms.manage_messages
+        ):
             continue
 
         try:
@@ -56,7 +64,7 @@ async def cleanup6h(ctx, user_id: int):
                 if msg.author.id == user_id:
 
                     found_logs.append(
-                        f"[{channel.name}] {msg.created_at.strftime('%H:%M:%S')} - {msg.content}"
+                        f"[{channel.name}] {msg.created_at.strftime('%Y-%m-%d %H:%M:%S')} - {msg.content}"
                     )
 
                     try:
@@ -68,13 +76,20 @@ async def cleanup6h(ctx, user_id: int):
         except Exception as e:
             print(f"Error in {getattr(channel, 'name', 'unknown')}: {e}")
 
-    await ctx.send(f"Deleted {deleted} messages.")
+    await ctx.send(
+    f"🧹 Deleted **{deleted}** message(s).\n\n"
+    "🤝 No hard feelings—just keep the chat chill and avoid spamming. "
+    "Your keyboard deserves a little rest too. 😭❤️"
+)
 
     if found_logs:
         log_text = "\n".join(found_logs[:15])
-        await ctx.send(f"Recent activity (last 6h):\n```{log_text}```")
+
+        await ctx.send(
+            f"Recent activity (last {hours} hour(s)):\n```{log_text}```"
+        )
     else:
-        await ctx.send("No messages found in last 6 hours.")
+        await ctx.send(f"No messages found in the last {hours} hour(s).")
 
 
 bot.run(TOKEN)

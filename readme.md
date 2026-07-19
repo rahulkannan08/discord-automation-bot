@@ -1,26 +1,33 @@
-# Discord Cleanup Bot
+# 🤖 Discord Cleanup Bot
 
-A Discord moderation bot built with `discord.py` that allows the bot owner to delete messages sent by a specific user within the last 6 hours across all accessible text channels and threads in a server.
+A lightweight Discord moderation bot built with **discord.py** that allows the bot owner to delete messages sent by a specific user within the last **N hours** across all accessible text channels and threads in a server.
 
-## Features
+---
 
-* Delete messages from a specific user across the server
-* Scans all text channels and threads
-* Shows a summary of recent user activity
-* Owner-only command protection
-* Uses environment variables for secure token storage
+## ✨ Features
 
-## Requirements
+- 🧹 Delete messages from a specific user
+- ⏰ Choose any time range (in hours)
+- 💬 Scans all accessible text channels and threads
+- 📋 Displays a summary of recent deleted messages
+- 🔒 Owner-only command for security
+- 🔐 Uses environment variables to keep secrets safe
 
-* Python 3.10+
-* Discord Bot Token
-* Bot permissions:
+---
 
-  * View Channels
-  * Read Message History
-  * Manage Messages
+## 🛠 Requirements
 
-## Installation
+- Python 3.10+
+- A Discord Bot Token
+- Bot permissions:
+  - View Channels
+  - Read Message History
+  - Send Messages
+  - Manage Messages
+
+---
+
+## 📦 Installation
 
 Clone the repository:
 
@@ -35,9 +42,11 @@ Install dependencies:
 pip install -r requirements.txt
 ```
 
-## Environment Variables
+---
 
-Create a `.env` file in the project root:
+## ⚙️ Environment Variables
+
+Create a `.env` file in the project root.
 
 ```env
 DISCORD_TOKEN=YOUR_DISCORD_BOT_TOKEN
@@ -51,7 +60,9 @@ DISCORD_TOKEN=xxxxxxxxxxxxxxxxxxxxxxxx
 OWNER_USER_ID=1152855835530252298
 ```
 
-## Running the Bot
+---
+
+## ▶️ Running the Bot
 
 Start the bot:
 
@@ -59,54 +70,119 @@ Start the bot:
 python bot.py
 ```
 
-If successful, you should see:
+If everything is configured correctly, you'll see something like:
 
 ```text
-Logged in as YourBotName
+Logged in as spam_bot#7895
+Name: spam_bot
+ID: 1513005727835226173
+Registered commands:
+- help
+- cleanup
 ```
 
-## Commands
+---
 
-### Cleanup Messages
+# 📖 Commands
 
-Delete messages sent by a user during the last 6 hours:
+## Cleanup Messages
+
+Delete messages sent by a user within the last **N hours**.
+
+### Syntax
 
 ```text
-!cleanup6h USER_ID
+!cleanup USER_ID HOURS
 ```
 
-Example:
+### Examples
+
+Delete messages from the last **2 hours**:
 
 ```text
-!cleanup6h 123456789012345678
+!cleanup 123456789012345678 2
 ```
 
-The bot will:
+Delete messages from the last **12 hours**:
 
-1. Scan all accessible channels and threads.
-2. Find messages from the specified user.
-3. Delete those messages.
-4. Report how many messages were removed.
-5. Display a small activity log.
+```text
+!cleanup 123456789012345678 12
+```
 
-## Security Notes
+Delete messages from the last **24 hours**:
 
-* Never commit your `.env` file.
-* Never expose your Discord bot token publicly.
-* If a token is leaked, reset it immediately in the Discord Developer Portal.
+```text
+!cleanup 123456789012345678 24
+```
 
-## Project Structure
+Delete messages from the last **7 days (168 hours)**:
+
+```text
+!cleanup 123456789012345678 168
+```
+
+---
+
+## 🔍 What the Bot Does
+
+When the cleanup command is executed, the bot will:
+
+1. Scan every accessible text channel and thread.
+2. Search for messages from the specified user.
+3. Filter messages within the requested number of hours.
+4. Delete matching messages.
+5. Display the total number of deleted messages.
+6. Show a preview of recent deleted messages.
+
+---
+
+## 🔒 Security
+
+- Only the owner specified in `OWNER_USER_ID` can use the cleanup command.
+- Never commit your `.env` file.
+- Never share your Discord bot token.
+- If your token is ever exposed, regenerate it immediately from the Discord Developer Portal.
+
+---
+
+## 📁 Project Structure
 
 ```text
 discord-automation-bot/
 │
 ├── bot.py
 ├── requirements.txt
-├── .env
+├── .env.example
 ├── .gitignore
-└── README.md
+├── README.md
 ```
 
-## License
+---
 
-This project is provided for educational and personal use.
+## 📚 Tech Stack
+
+- Python 3
+- discord.py
+- python-dotenv
+
+---
+
+## ⭐ Future Improvements
+
+- Support time ranges in minutes and days
+- Slash commands (`/cleanup`)
+- Channel-specific cleanup
+- Role-based permissions
+- Export deleted message logs
+- Auto moderation features
+- Scheduled cleanup tasks
+
+---
+
+## 📄 License
+
+This project is open-source and intended for educational and personal use.
+
+---
+
+### ⭐ If you found this project useful, consider giving it a star on GitHub!
